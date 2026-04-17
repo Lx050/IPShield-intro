@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>IPShield (锦城智护) 产品文档</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style type="text/css">body {
+max-width: 960px;
+margin: 2rem auto;
+padding: 0 2rem;
+font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+font-size: 15px;
+line-height: 1.8;
+color: #1a1a1a;
+background: #fafaf8;
+}
+h1 { font-size: 2rem; border-bottom: 3px solid #c8a05a; padding-bottom: 0.5em; color: #3a2a10; }
+h2 { font-size: 1.5rem; margin-top: 2.5em; border-bottom: 1px solid #ddd; padding-bottom: 0.3em; color: #5a4520; }
+h3 { font-size: 1.2rem; color: #6a5530; margin-top: 1.8em; }
+h4 { font-size: 1.05rem; color: #7a6540; }
+blockquote { border-left: 4px solid #c8a05a; margin: 1em 0; padding: 0.5em 1.5em; background: #fef8ec; color: #5a4a2a; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.92em; }
+th, td { border: 1px solid #ddd; padding: 0.5em 0.8em; text-align: left; }
+th { background: #f5eed8; color: #5a4520; font-weight: 600; }
+tr:nth-child(even) { background: #faf8f2; }
+code { background: #f0ead8; padding: 0.15em 0.4em; border-radius: 3px; font-size: 0.9em; color: #8b4513; }
+pre { background: #1e1e2e; color: #cdd6f4; padding: 1em 1.5em; border-radius: 6px; overflow-x: auto; font-size: 0.88em; line-height: 1.6; }
+pre code { background: none; color: inherit; padding: 0; }
+a { color: #8b6914; }
+hr { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+strong { color: #3a2a10; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">IPShield (锦城智护) 产品文档</h1>
+</header>
+<h1 id="ipshield-锦城智护-产品文档">IPShield (锦城智护) – 产品文档</h1>
+<blockquote>
+<p>金陵专利局 · JINLING PATENT BUREAU</p>
+<p>版本: 1.0 | 更新日期: 2026-04-17</p>
+</blockquote>
+<hr />
+<h2 id="目录">目录</h2>
+<ol type="1">
+<li><a href="#1-产品概述">产品概述</a></li>
+<li><a href="#2-系统架构">系统架构</a></li>
+<li><a href="#3-核心功能模块">核心功能模块</a>
+<ul>
+<li>3.1 专利风险鉴定</li>
+<li>3.2 美国商标品牌审查</li>
+<li>3.3 中国商标近似检索</li>
+<li>3.4 项目档案管理</li>
+<li>3.5 品牌监控与预警</li>
+<li>3.6 双语鉴定书与誊录</li>
+</ul></li>
+<li><a href="#4-ai-服务集成">AI 服务集成</a></li>
+<li><a href="#5-数据存储与架构">数据存储与架构</a></li>
+<li><a href="#6-api-接口文档">API 接口文档</a></li>
+<li><a href="#7-前端技术体系">前端技术体系</a></li>
+<li><a href="#8-设计语言与主题系统">设计语言与主题系统</a></li>
+<li><a href="#9-部署与运维">部署与运维</a></li>
+<li><a href="#10-环境变量与配置">环境变量与配置</a></li>
+<li><a href="#11-用户操作流程">用户操作流程</a></li>
+</ol>
+<hr />
+<h2 id="产品概述">1. 产品概述</h2>
+<h3 id="产品定位">1.1 产品定位</h3>
+<p>IPShield（锦城智护）是一个面向创业者、产品经理及知识产权从业者的
+<strong>AI
+驱动知识产权风险评估平台</strong>。平台以”金陵专利局”为文化主题包装，将专利检索、商标审查、风险评估、品牌监控等专业
+IP 服务整合为一体化工作流，通过 AI
+大模型生成结构化风险报告与文学化鉴定叙事。</p>
+<h3 id="核心价值">1.2 核心价值</h3>
+<table>
+<colgroup>
+<col style="width: 62%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>能力维度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>专利新颖性筛查</strong></td>
+<td>基于 IPC 分类 + PatentsView 数据库检索，AI
+生成风险等级与规避建议</td>
+</tr>
+<tr class="even">
+<td><strong>商标近似审查</strong></td>
+<td>支持美国 USPTO 和中国 CNIPA 双管辖区，结合图像分析与文本匹配</td>
+</tr>
+<tr class="odd">
+<td><strong>品牌综合评审</strong></td>
+<td>图像 + 文本联合分析，AI 推荐替代品牌名称与视觉方向</td>
+</tr>
+<tr class="even">
+<td><strong>项目生命周期管理</strong></td>
+<td>从专利检索到商标审查到综合评估的完整阶段管理</td>
+</tr>
+<tr class="odd">
+<td><strong>品牌持续监控</strong></td>
+<td>自动扫描 USPTO 新申请，匹配预设品牌别名生成预警</td>
+</tr>
+<tr class="even">
+<td><strong>文化沉浸体验</strong></td>
+<td>双语（现代白话 / 古典奏折体）AI 鉴定书、TTS 朗读、圣旨展卷动画</td>
+</tr>
+</tbody>
+</table>
+<h3 id="技术栈总览">1.3 技术栈总览</h3>
+<table>
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 62%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>层级</th>
+<th>技术选型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>前端</td>
+<td>React 19 + TypeScript + Vite, react-router-dom v6, 纯 CSS
+自定义属性系统</td>
+</tr>
+<tr class="even">
+<td>后端</td>
+<td>Node.js + Express v5 + TypeScript (ESM), Zod v4 请求校验</td>
+</tr>
+<tr class="odd">
+<td>数据库</td>
+<td>SQLite (better-sqlite3) — 四个独立数据库文件</td>
+</tr>
+<tr class="even">
+<td>AI 模型</td>
+<td>StepFun 阶跃星辰 (step-3, step-3.5-flash, step-r1-v-mini,
+step-tts-2)</td>
+</tr>
+<tr class="odd">
+<td>外部数据</td>
+<td>USPTO PatentsView API, USPTO TDXF XML 商标数据</td>
+</tr>
+<tr class="even">
+<td>部署</td>
+<td>PM2 集群模式 + nginx 反向代理</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="系统架构">2. 系统架构</h2>
+<h3 id="整体架构图">2.1 整体架构图</h3>
+<pre><code>                          ┌──────────────────────┐
+                          │     nginx (8088)      │
+                          │  静态文件 + 反代 + SSE │
+                          └──────┬───────────────┘
+                                 │
+                    ┌────────────┴────────────┐
+                    │                         │
+             ┌──────▼──────┐          ┌───────▼───────┐
+             │   Frontend   │          │   Backend API  │
+             │  React SPA   │          │  Express :8787 │
+             │  Vite Build  │          │  PM2 Cluster   │
+             └──────────────┘          └───────┬───────┘
+                                               │
+                        ┌──────────────────────┼──────────────────────┐
+                        │                      │                      │
+                 ┌──────▼──────┐       ┌───────▼───────┐      ┌──────▼──────┐
+                 │  StepFun AI  │       │  PatentsView   │      │   SQLite    │
+                 │  step-3/3.5  │       │   USPTO API    │      │  4 数据库   │
+                 │  step-r1-v   │       │                │      │            │
+                 │  step-tts-2  │       └────────────────┘      └────────────┘
+                 └──────────────┘</code></pre>
+<h3 id="后端服务架构">2.2 后端服务架构</h3>
+<p>后端采用 <strong>依赖注入 (DI)</strong> 模式，所有服务通过
+<code>AppServices</code> 接口定义契约，由 <code>live-services.ts</code>
+统一装配。每个服务可在”AI 模式”和”规则降级模式”之间切换：</p>
+<pre><code>live-services.ts (DI 容器)
+  ├── classifyKeyword          → 规则引擎 IPC 分类器
+  ├── searchPatents            → PatentsView API / 演示数据集
+  ├── generateReport           → StepFun AI / 规则引擎
+  ├── renderNarrative          → StepFun AI (step-3) 流式 + 缓存
+  ├── searchTrademarks         → SQLite 全文搜索 + 评分排序
+  ├── generateTrademarkReport  → StepFun AI / 规则引擎
+  ├── generateSuggestions      → StepFun AI / 规则引擎
+  ├── analyzeTrademarkImage    → StepFun Vision (step-r1-v-mini)
+  ├── searchCnTrademarks       → 内存演示数据集
+  ├── generateCnReport         → StepFun AI / 规则引擎
+  ├── projectStore             → SQLite CRUD
+  ├── trademarkAlertStore      → SQLite CRUD
+  ├── trademarkAlertJob        → 定时扫描引擎 (24h 周期)
+  ├── aiCache                  → SQLite 缓存 (AI 结果 + TTS 音频 + 分享链接)
+  └── tts                      → StepFun TTS (step-tts-2)</code></pre>
+<h3 id="前端模块关系">2.3 前端模块关系</h3>
+<pre><code>App.tsx (路由根)
+  ├── ThemeProvider (全局主题上下文)
+  ├── AppShell (页眉 + 页脚 + 导航栏)
+  │     ├── HomePage         — 首页 (英雄区 + 礼典视频 + 入口卡片)
+  │     ├── ScanPage         — 专利检索表单
+  │     ├── ResultPage       — 专利结果展示
+  │     │     └── BilingualNarrative  — 双语鉴定书 (核心组件)
+  │     ├── TrademarkScanPage  — 美国商标品牌审查表单
+  │     ├── TrademarkResultPage — 美国商标审查结果
+  │     ├── CnTrademarkScanPage  — 中国商标检索表单
+  │     ├── CnTrademarkResultPage — 中国商标检索结果
+  │     ├── ProjectsPage     — 项目列表 + 创建
+  │     ├── ProjectDetailPage — 项目详情 + 阶段管理
+  │     ├── WatchItemsPage   — 品牌监控库管理
+  │     ├── TrademarkAlertsPage — 商标预警仪表盘
+  │     └── PlatformPage     — 平台介绍 / 架构说明
+  └── SharedNarrativePage    — 公开分享页 (无 AppShell)</code></pre>
+<hr />
+<h2 id="核心功能模块">3. 核心功能模块</h2>
+<h3 id="专利风险鉴定">3.1 专利风险鉴定</h3>
+<h4 id="功能描述">功能描述</h4>
+<p>用户输入产品技术关键词，系统执行三阶段自动化审查：</p>
+<ol type="1">
+<li><strong>IPC 分类</strong> —
+规则引擎将关键词映射到国际专利分类(IPC)子类代码，最多返回 3
+个候选分类及置信度评分</li>
+<li><strong>专利检索</strong> — 调用 PatentsView API
+搜索近两年美国专利公开文献，按关键词 + IPC 过滤，最多返回 10 条结果</li>
+<li><strong>风险报告</strong> — AI 模型（StepFun
+step-3.5-flash）分析检索结果，生成结构化风险评估报告</li>
+</ol>
+<h4 id="风险等级">风险等级</h4>
+<table>
+<thead>
+<tr class="header">
+<th>等级</th>
+<th>标签</th>
+<th>判定依据 (规则引擎)</th>
+<th>判定依据 (AI 模式)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>low</code></td>
+<td>低风险 (清)</td>
+<td>0 条相关专利</td>
+<td>AI 综合判断</td>
+</tr>
+<tr class="even">
+<td><code>medium</code></td>
+<td>中风险 (疑)</td>
+<td>1 条相关专利</td>
+<td>AI 综合判断</td>
+</tr>
+<tr class="odd">
+<td><code>high</code></td>
+<td>高风险 (警)</td>
+<td>2+ 条相关专利</td>
+<td>AI 综合判断</td>
+</tr>
+</tbody>
+</table>
+<h4 id="报告结构-reportresponse">报告结构 (ReportResponse)</h4>
+<div class="sourceCode" id="cb4"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  riskLevel<span class="op">:</span> <span class="st">&#39;low&#39;</span> <span class="op">|</span> <span class="st">&#39;medium&#39;</span> <span class="op">|</span> <span class="st">&#39;high&#39;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  summary<span class="op">:</span> <span class="dt">string</span>        <span class="co">// 整体风险概述</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  highlights<span class="op">:</span> <span class="dt">string</span>[]   <span class="co">// 关键发现列表</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  avoidanceSuggestions<span class="op">:</span> <span class="dt">string</span>[]  <span class="co">// 规避建议</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  disclaimer<span class="op">:</span> <span class="dt">string</span>     <span class="co">// 法律免责声明</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h4 id="数据来源">数据来源</h4>
+<ul>
+<li><strong>PatentsView API</strong> —
+美国专利商标局(USPTO)公开的专利数据检索接口</li>
+<li><strong>演示数据集</strong> — 当 PatentsView API
+密钥未配置时，使用硬编码的演示专利数据</li>
+<li><strong>IPC 分类规则</strong> — 内置 11 条关键词 → IPC
+子类映射规则，覆盖消费电子(H04M)、厨电(A47J)、自行车(B62K)、家居(A47C)等品类</li>
+</ul>
+<hr />
+<h3 id="美国商标品牌审查">3.2 美国商标品牌审查</h3>
+<h4 id="功能描述-1">功能描述</h4>
+<p>提供两种模式：</p>
+<p><strong>基础商标搜索</strong> — 仅文本查询，返回近似商标列表 +
+风险报告 + 替代名称建议。三步工作流： 1. 商标搜索 → 2. 风险报告 → 3.
+替代建议</p>
+<p><strong>品牌综合审查</strong> (Brand Review) — 图像 +
+文本联合分析，一站式返回完整品牌评估。单次调用，内部编排： 1.
+图像视觉分析 (AI Vision) 2. 商标数据库搜索 3. 风险报告生成 4.
+替代名称建议 5. 推荐品牌 + 视觉方向</p>
+<h4 id="商标搜索评分算法">商标搜索评分算法</h4>
+<p>本地 SQLite 全文搜索引擎，对每条商标记录进行多维度评分 (0-100
+分)：</p>
+<table>
+<thead>
+<tr class="header">
+<th>评分信号</th>
+<th>权重</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>精确匹配 (原文)</td>
+<td>+72</td>
+<td>原始商标文本完全匹配</td>
+</tr>
+<tr class="even">
+<td>精确匹配 (归一化)</td>
+<td>+60</td>
+<td>去符号/小写后完全匹配</td>
+</tr>
+<tr class="odd">
+<td>拼写相似度 &gt;= 0.84</td>
+<td>+28</td>
+<td>Levenshtein 距离比率</td>
+</tr>
+<tr class="even">
+<td>部分匹配 (LIKE)</td>
+<td>+24</td>
+<td>SQL LIKE 通配符匹配</td>
+</tr>
+<tr class="odd">
+<td>语音匹配 (Soundex)</td>
+<td>+24</td>
+<td>Soundex 编码相同</td>
+</tr>
+<tr class="even">
+<td>尼斯分类重叠</td>
+<td>+18</td>
+<td>推断类别与记录类别有交集</td>
+</tr>
+<tr class="odd">
+<td>商品服务文本重叠</td>
+<td>+14</td>
+<td>关键词出现在商品描述中</td>
+</tr>
+<tr class="even">
+<td>有效状态 (LIVE)</td>
+<td>+8</td>
+<td>商标当前有效</td>
+</tr>
+<tr class="odd">
+<td>无效状态 (DEAD)</td>
+<td>-6</td>
+<td>商标已失效</td>
+</tr>
+</tbody>
+</table>
+<p><strong>入选门槛:</strong> &gt;= 18 分, 最多返回 10 条,
+取评分最高的前 80 条候选中筛选。</p>
+<h4 id="图像分析">图像分析</h4>
+<ul>
+<li><strong>主路径</strong>: StepFun Vision (step-r1-v-mini)
+多模态分析，提取视觉元素、行业相关性、风险信号</li>
+<li><strong>降级路径</strong>: 规则引擎解码 PNG/JPEG/SVG
+二进制头部，提取尺寸、颜色类型等元数据，根据文件名/查询关键词匹配风险信号</li>
+</ul>
+<h4 id="品牌推荐">品牌推荐</h4>
+<p>AI 从候选建议中选择最优品牌名，附带理由说明和风险对比。同时生成
+<code>AgentVisualDirection</code>：品牌视觉方向描述、关键词、创意提示词（可用于
+AI 图像生成）。</p>
+<hr />
+<h3 id="中国商标近似检索">3.3 中国商标近似检索</h3>
+<h4 id="功能描述-2">功能描述</h4>
+<p>针对中国(CNIPA)管辖区的商标近似检索与风险评估。目前使用内存演示数据集，支持三种数据模式：</p>
+<table>
+<thead>
+<tr class="header">
+<th>数据模式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>official-query</code></td>
+<td>官方 API 实时查询 (预留，未实装)</td>
+</tr>
+<tr class="even">
+<td><code>official-download-index</code></td>
+<td>官方批量数据下载 (预留，未实装)</td>
+</tr>
+<tr class="odd">
+<td><code>manual-import</code></td>
+<td>手动导入/演示数据 (当前默认)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="搜索评分">搜索评分</h4>
+<p>基于 Levenshtein
+编辑距离计算归一化相似度，结合尼斯分类提示和商品服务文本重叠度进行综合评分。支持中文/CJK
+字符的归一化处理。</p>
+<h4 id="生命周期状态映射">生命周期状态映射</h4>
+<table>
+<thead>
+<tr class="header">
+<th>中文状态</th>
+<th>映射</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>已注册 / 续展</td>
+<td>active</td>
+</tr>
+<tr class="even">
+<td>公告 / 申请</td>
+<td>pending</td>
+</tr>
+<tr class="odd">
+<td>无效 / 驳回 / 撤销</td>
+<td>dead</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="项目档案管理">3.4 项目档案管理</h3>
+<h4 id="功能描述-3">功能描述</h4>
+<p>将多次独立检索聚合为一个项目档案，实现知识产权评估全生命周期管理。</p>
+<h4 id="项目阶段">项目阶段</h4>
+<pre><code>patent-review  →  trademark-review  →  guardian-summary  →  ready-for-decision
+  (专利审查)         (商标审查)           (综合评估)           (决策就绪)</code></pre>
+<p>每完成一个阶段的审查，系统自动推进
+<code>currentStage</code>。阶段判定逻辑： - 无任何审查 →
+<code>patent-review</code> - 仅有专利审查 →
+<code>trademark-review</code> - 专利 + 商标审查完成 →
+<code>guardian-summary</code> - 三项均完成 →
+<code>ready-for-decision</code></p>
+<h4 id="guardian-综合评估">Guardian 综合评估</h4>
+<p>当专利和商标审查均已完成，可触发”护卫总评”(Guardian Summary)，由 AI
+汇总跨领域风险：</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  summary<span class="op">:</span> <span class="dt">string</span>                      <span class="co">// AI 综合评述</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  overallRiskLevel<span class="op">:</span> <span class="st">&#39;low&#39;</span> <span class="op">|</span> <span class="st">&#39;medium&#39;</span> <span class="op">|</span> <span class="st">&#39;high&#39;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  recommendedDecision<span class="op">:</span> <span class="st">&#39;proceed&#39;</span> <span class="op">|</span> <span class="st">&#39;revise&#39;</span> <span class="op">|</span> <span class="st">&#39;hold&#39;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  highestPriorityRisk<span class="op">:</span> <span class="dt">string</span>          <span class="co">// 最高优先级风险项</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  nextActions<span class="op">:</span> GuardianNextAction[]    <span class="co">// 建议后续步骤</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  generatedAt<span class="op">:</span> <span class="dt">string</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>推荐决策说明:</strong> - <code>proceed</code> —
+风险可控，建议推进 - <code>revise</code> — 需要调整后重新评估 -
+<code>hold</code> — 风险显著，建议暂缓</p>
+<h4 id="博古架展示">博古架展示</h4>
+<p>项目列表以”博古架”(展示架)视觉隐喻呈现，每个项目根据完成度被赋予不同的”藏品”意象：</p>
+<table>
+<thead>
+<tr class="header">
+<th>完成度</th>
+<th>藏品类型</th>
+<th>图标</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>未评估</td>
+<td>待评估 (◇)</td>
+<td>钻石</td>
+</tr>
+<tr class="even">
+<td>专利完成</td>
+<td>瓷器藏品 (⬡)</td>
+<td>六边形</td>
+</tr>
+<tr class="odd">
+<td>专利 + 商标完成</td>
+<td>书画藏品 (❦)</td>
+<td>花饰</td>
+</tr>
+<tr class="even">
+<td>全部完成</td>
+<td>玉器藏品 (⊙)</td>
+<td>双圆</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="品牌监控与预警">3.5 品牌监控与预警</h3>
+<h4 id="功能描述-4">功能描述</h4>
+<p>持续监控 USPTO
+新商标申请，自动匹配用户预设的品牌名称及别名，生成风险预警。</p>
+<h4 id="监控项-brandwatchitem">监控项 (BrandWatchItem)</h4>
+<div class="sourceCode" id="cb7"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  primaryName<span class="op">:</span> <span class="dt">string</span>          <span class="co">// 主品牌名</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  aliases<span class="op">:</span> <span class="dt">string</span>[]            <span class="co">// 别名列表 (包括拼写变体、音译等)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  targetClasses<span class="op">:</span> <span class="dt">string</span>[]      <span class="co">// 目标尼斯分类 (可选)</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  jurisdictions<span class="op">:</span> [<span class="st">&#39;USPTO&#39;</span>]     <span class="co">// 管辖区 (当前仅支持 USPTO)</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h4 id="预警生成逻辑">预警生成逻辑</h4>
+<p>后台定时任务（每 24 小时一次）对每个监控项执行： 1.
+遍历所有别名（主名 + 别名列表），逐一在商标数据库中搜索 2.
+对匹配结果执行 <code>shouldCreateAlert()</code> 过滤： - 商标状态必须为
+<code>pending</code>（申请中/审查中/公告期等） -
+必须满足精确匹配或高相似度匹配 - 必须有商品分类或服务描述重叠 3.
+符合条件的结果创建或更新预警记录</p>
+<h4 id="预警风险等级">预警风险等级</h4>
+<table>
+<thead>
+<tr class="header">
+<th>等级</th>
+<th>判定条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>high</code></td>
+<td>精确匹配 或 综合评分 &gt;= 80</td>
+</tr>
+<tr class="even">
+<td><code>medium</code></td>
+<td>综合评分 &gt;= 60</td>
+</tr>
+<tr class="odd">
+<td><code>low</code></td>
+<td>其他匹配</td>
+</tr>
+</tbody>
+</table>
+<h4 id="预警审查状态">预警审查状态</h4>
+<table>
+<thead>
+<tr class="header">
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>new</code></td>
+<td>新预警，待审查</td>
+</tr>
+<tr class="even">
+<td><code>confirmed</code></td>
+<td>已确认为威胁</td>
+</tr>
+<tr class="odd">
+<td><code>ignored</code></td>
+<td>已忽略 (非威胁/误报)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="双语鉴定书与誊录">3.6 双语鉴定书与誊录</h3>
+<h4 id="功能描述-5">功能描述</h4>
+<p>这是平台最具特色的功能模块。AI
+将结构化风险报告”誊录”为文学化叙事文本，支持两种语体：</p>
+<p><strong>现代白话 (Modern)</strong> —
+标准现代汉语，结构化专业报告体裁，800-1500 字。四段式结构： 1.
+技术领域概述 2. 检索结果分析 3. 风险评估与建议 4. 综合结论</p>
+<p><strong>古典奏折体 (Classical)</strong> — 仿清代奏折体例，最低
+3000-5000 字。严格格式要求： - 开篇必以”谨/奏为勘校…“起句 -
+结尾以”伏乞圣鉴”收束 - 使用文言文措辞、四字格成语 -
+模拟金陵专利局首席鉴定师上奏口吻</p>
+<h4 id="流式生成-sse">流式生成 (SSE)</h4>
+<p>采用 Server-Sent Events 实现逐 token 流式输出： -
+<code>event: delta</code> — 增量文本片段 - <code>event: cached</code> —
+缓存命中，一次性返回完整文本 - <code>event: done</code> — 生成完成 -
+<code>event: error</code> — 错误通知</p>
+<h4 id="显示模式">显示模式</h4>
+<table>
+<thead>
+<tr class="header">
+<th>模式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>单栏</td>
+<td>显示当前语体的鉴定书</td>
+</tr>
+<tr class="even">
+<td>竖排</td>
+<td>传统竖排阅读模式 (<code>writing-mode: vertical-rl</code>)</td>
+</tr>
+<tr class="odd">
+<td>对照</td>
+<td>左右并排显示现代白话与古典奏折体</td>
+</tr>
+</tbody>
+</table>
+<h4 id="tts-语音朗读">TTS 语音朗读</h4>
+<p>文本按句号/感叹号/问号切分为 &lt;= 700 字符的片段，逐段调用 StepFun
+TTS (<code>step-tts-2</code>, 声音:
+<code>cixingnansheng</code>)。朗读时对应段落高亮显示（卡拉OK
+效果），显示朗读进度 “N / 总段数”。</p>
+<h4 id="圣旨展卷动画">圣旨展卷动画</h4>
+<p>“展卷”按钮触发全屏遮罩层，通过 <code>createPortal</code> 渲染到
+<code>document.body</code>。动画编排：</p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 30%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>时间轴</th>
+<th>动画</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0ms</td>
+<td>backdrop fade-in</td>
+<td>半透明深色背景渐入 (600ms)</td>
+</tr>
+<tr class="even">
+<td>0ms</td>
+<td>frame scale-in</td>
+<td>卷轴框架缩放进入 (800ms)</td>
+</tr>
+<tr class="odd">
+<td>350ms</td>
+<td>parchment unfurl</td>
+<td>纸面从 <code>max-height: 0</code> 展开到 <code>92vh</code>
+(1200ms)</td>
+</tr>
+<tr class="even">
+<td>1400ms</td>
+<td>seal stamp</td>
+<td>红色方印 “鑑” 缩放+旋转盖印 (350ms)</td>
+</tr>
+<tr class="odd">
+<td>1600ms</td>
+<td>controls appear</td>
+<td>操作按钮淡入 (400ms)</td>
+</tr>
+</tbody>
+</table>
+<p>卷轴上下两端各有金色木轴辊 (CSS 渐变模拟),
+纸面使用羊皮纸纹理渐变。</p>
+<h4 id="分享链接">分享链接</h4>
+<p>点击”传阅”按钮创建持久化分享记录（SQLite 存储），生成 10 字符 hex ID
+的短链接
+<code>/s/{id}</code>。接收者打开链接看到独立的卷轴展示页面（不含主站导航壳）。
+## 4. AI 服务集成</p>
+<h3 id="服务提供商-stepfun-阶跃星辰">4.1 服务提供商: StepFun
+(阶跃星辰)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>配置项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>API 基地址</td>
+<td><code>https://api.stepfun.com/v1</code></td>
+</tr>
+<tr class="even">
+<td>端点</td>
+<td><code>/v1/chat/completions</code> (文本/视觉),
+<code>/v1/audio/speech</code> (TTS)</td>
+</tr>
+<tr class="odd">
+<td>认证</td>
+<td>Bearer Token (API Key)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="模型矩阵">4.2 模型矩阵</h3>
+<table>
+<colgroup>
+<col style="width: 29%" />
+<col style="width: 19%" />
+<col style="width: 32%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>模型 ID</th>
+<th>用途</th>
+<th>调用模式</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>step-3</code></td>
+<td>双语叙事渲染</td>
+<td>流式/非流式</td>
+<td>最高质量文本生成，用于鉴定书誊录</td>
+</tr>
+<tr class="even">
+<td><code>step-3.5-flash-2603</code></td>
+<td>结构化 JSON 输出</td>
+<td>JSON mode</td>
+<td>专利报告、商标报告、替代建议、中国商标报告、项目总评</td>
+</tr>
+<tr class="odd">
+<td><code>step-r1-v-mini</code></td>
+<td>商标图像分析</td>
+<td>多模态 Vision</td>
+<td>接受 base64 图像 + 文本提示，返回视觉分析结果</td>
+</tr>
+<tr class="even">
+<td><code>step-tts-2</code></td>
+<td>文本转语音</td>
+<td>二进制音频返回</td>
+<td>声音: <code>cixingnansheng</code>，返回 MP3 格式</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai-调用模式">4.3 AI 调用模式</h3>
+<h4 id="json-结构化输出">JSON 结构化输出</h4>
+<p>所有需要返回结构化数据的调用均使用
+<code>response_format: { type: &#39;json_object&#39; }</code>，系统提示中详细定义期望的
+JSON 字段和类型约束。</p>
+<h4 id="流式文本输出">流式文本输出</h4>
+<p>双语叙事采用 SSE (Server-Sent Events) 流式输出。后端将 StepFun
+的流式响应逐 chunk 转发到前端，支持实时显示和打字机效果。</p>
+<h4 id="多模态图像分析">多模态图像分析</h4>
+<p>商标图像分析将 base64 编码的图片嵌入多模态消息的
+<code>image_url</code> 字段
+(<code>data:{mimeType};base64,{data}</code>)，配合文本提示要求模型分析视觉元素和风险特征。</p>
+<h3 id="ai-缓存策略">4.4 AI 缓存策略</h3>
+<p>所有 AI 调用结果均缓存到 SQLite <code>ai_cache</code> 表： -
+<strong>缓存键</strong>: 输入参数 JSON 序列化后取 SHA-256 前 24 位 hex
+字符 - <strong>缓存类型</strong>: <code>patent-report</code>,
+<code>trademark-report</code>, <code>trademark-suggestions</code>,
+<code>patent-narrative</code>, <code>cn-trademark-report</code>,
+<code>guardian-summary</code> - <strong>TTS 缓存</strong>: 独立
+<code>tts_cache</code> 表，存储音频二进制 BLOB -
+<strong>无过期策略</strong>: 缓存永久有效，相同输入直接命中</p>
+<h3 id="降级策略">4.5 降级策略</h3>
+<p>当 AI 服务不可用时（API Key
+未配置或调用失败），系统自动降级到规则引擎：</p>
+<table>
+<thead>
+<tr class="header">
+<th>功能</th>
+<th>AI 模式</th>
+<th>规则降级模式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>专利报告</td>
+<td>StepFun 综合分析</td>
+<td>基于专利数量的阈值判断</td>
+</tr>
+<tr class="even">
+<td>商标报告</td>
+<td>StepFun 综合分析</td>
+<td>基于最高评分和活跃命中数判断</td>
+</tr>
+<tr class="odd">
+<td>商标建议</td>
+<td>StepFun 生成替代名</td>
+<td>前缀/后缀/替换词组合规则</td>
+</tr>
+<tr class="even">
+<td>中国商标报告</td>
+<td>StepFun 中文分析</td>
+<td>基于评分阈值和活跃命中判断</td>
+</tr>
+<tr class="odd">
+<td>图像分析</td>
+<td>StepFun Vision</td>
+<td>二进制头部解析 + 关键词匹配</td>
+</tr>
+<tr class="even">
+<td>Guardian 总评</td>
+<td>StepFun 综合评述</td>
+<td>风险聚合 + 模板文本</td>
+</tr>
+<tr class="odd">
+<td>叙事誊录</td>
+<td><strong>不降级</strong></td>
+<td>仅 AI 可用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="提示词设计">4.6 提示词设计</h3>
+<h4 id="专利报告系统提示">专利报告系统提示</h4>
+<p>以”金陵专利局首席鉴定师”身份，要求返回包含 <code>riskLevel</code>,
+<code>summary</code>, <code>highlights</code>,
+<code>avoidanceSuggestions</code>, <code>disclaimer</code> 的
+JSON。用户消息包含关键词、专利总数、主要申请人、前 20
+条专利摘要（各截取前 150 字符）。</p>
+<h4 id="古典奏折体系统提示-精选">古典奏折体系统提示 (精选)</h4>
+<blockquote>
+<p>你是金陵专利局的首席鉴定师，负责将专利鉴定结果以传统中国官方文书体裁”奏折”的形式呈报。
+必须满足最低 3000-5000
+字。开篇以”谨奏为勘校…“起句，结尾以”伏乞圣鉴”收束…</p>
+</blockquote>
+<hr />
+<h2 id="数据存储与架构">5. 数据存储与架构</h2>
+<h3 id="数据库概览">5.1 数据库概览</h3>
+<p>系统使用四个独立的 SQLite 数据库文件，通过
+<code>better-sqlite3</code> 同步驱动访问：</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 29%" />
+<col style="width: 29%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>数据库</th>
+<th>环境变量</th>
+<th>默认路径</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>商标数据库</td>
+<td><code>TRADEMARK_DB_PATH</code></td>
+<td><code>.data/trademarks.sqlite</code></td>
+<td>USPTO 商标记录 + 同步元数据</td>
+</tr>
+<tr class="even">
+<td>预警数据库</td>
+<td><code>TRADEMARK_ALERT_DB_PATH</code></td>
+<td><code>.data/trademark-alerts.sqlite</code></td>
+<td>品牌监控项 + 预警记录</td>
+</tr>
+<tr class="odd">
+<td>项目数据库</td>
+<td><code>PROJECT_DB_PATH</code></td>
+<td><code>.data/projects.sqlite</code></td>
+<td>项目档案 + 审查快照</td>
+</tr>
+<tr class="even">
+<td>AI 缓存数据库</td>
+<td><code>AI_CACHE_DB_PATH</code></td>
+<td><code>.data/ai-cache.sqlite</code></td>
+<td>AI 结果缓存 + TTS 缓存 + 分享链接</td>
+</tr>
+</tbody>
+</table>
+<h3 id="商标数据库-schema">5.2 商标数据库 Schema</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 商标记录主表</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> trademark_records (</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  serial_number          TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,    <span class="co">-- USPTO 序列号</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  mark_text              TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 商标原文</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  normalized_mark        TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 归一化文本 (小写, 去符号)</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  phonetic_key           TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- Soundex 语音键 (前 3 token)</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  registration_number    TEXT,                <span class="co">-- 注册号 (可空)</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  status                 TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 当前状态 (LIVE/DEAD/等)</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  filing_date            TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 申请日期</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  owner                  TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 所有人</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  classes_json           TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 尼斯分类 JSON 数组</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  goods_and_services     TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 商品/服务描述</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  goods_search_text      TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 归一化商品文本 (供搜索)</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>  design_search_codes_json TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,     <span class="co">-- 设计搜索编码 JSON 数组</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">source</span>                 TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- 数据来源标识</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  tsdr_url               TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,       <span class="co">-- TSDR 查看链接</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  updated_at             TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>        <span class="co">-- 更新时间戳</span></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="co">-- 同步元数据</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> trademark_metadata (</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>  <span class="kw">key</span>   TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">value</span> TEXT <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>  <span class="co">-- 键: dataFreshness, lastSyncAt, lastSyncSource, syncMode, recordCount</span></span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a><span class="co">-- 性能索引</span></span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_normalized_mark <span class="kw">ON</span> trademark_records(normalized_mark);</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_phonetic_key <span class="kw">ON</span> trademark_records(phonetic_key);</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">INDEX</span> idx_status <span class="kw">ON</span> trademark_records(status);</span></code></pre></div>
+<p><strong>数据同步</strong>: USPTO TDXF (Trademark Daily XML File)
+每日发布商标申请数据。<code>trademark-sync.ts</code> 下载 ZIP/GZ/XML
+文件，<code>fast-xml-parser</code> 解析，批量 upsert
+到数据库。<code>uspto-trademark-source.ts</code> 自动从 USPTO 开发者门户
+HTML 抓取最新下载 URL。</p>
+<h3 id="预警数据库-schema">5.3 预警数据库 Schema</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- 品牌监控项</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> brand_watch_items (</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>                     TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,      <span class="co">-- UUID</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  primary_name           TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,         <span class="co">-- 主品牌名</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  primary_name_normalized TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,        <span class="co">-- 归一化主名</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  aliases_json           TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,         <span class="co">-- 别名列表 JSON</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  alias_fingerprint_json TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,         <span class="co">-- 归一化别名指纹 (去重用)</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  target_classes_json    TEXT,                  <span class="co">-- 目标尼斯分类 JSON</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  jurisdictions_json     TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,         <span class="co">-- 管辖区 JSON</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  last_scanned_at        TEXT,                  <span class="co">-- 最近扫描时间</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  created_at             TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  updated_at             TEXT <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co">-- 商标预警</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> trademark_alerts (</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>               TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,           <span class="co">-- UUID</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>  watch_item_id    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- 关联监控项</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  jurisdiction     TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- 管辖区 (如 &quot;USPTO&quot;)</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  matched_alias    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- 匹配到的别名</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  serial_number    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- 商标序列号</span></span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  mark_text        TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- 商标文本</span></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  status           TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- 商标状态</span></span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  filing_date      TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  owner            TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  classes_json     TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  goods_and_services TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>  risk_level       TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- low/medium/high</span></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>  risk_signals_json TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,             <span class="co">-- 风险信号 JSON</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>  review_status    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- new/confirmed/ignored</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  first_seen_at    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>  last_seen_at     TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>  tsdr_url         TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>  snapshot_json    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,              <span class="co">-- 匹配时的完整快照</span></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>  <span class="kw">UNIQUE</span>(watch_item_id, jurisdiction, serial_number),</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FOREIGN</span> <span class="kw">KEY</span>(watch_item_id) <span class="kw">REFERENCES</span> brand_watch_items(<span class="kw">id</span>) <span class="kw">ON</span> <span class="kw">DELETE</span> <span class="kw">CASCADE</span></span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h3 id="项目数据库-schema">5.4 项目数据库 Schema</h3>
+<div class="sourceCode" id="cb10"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> projects (</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>                           TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  name                         TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  product_description          TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  target_market                TEXT,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  current_stage                TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,     <span class="co">-- 当前阶段</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  overall_risk_level           TEXT,              <span class="co">-- 综合风险等级</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  latest_patent_review_json    TEXT,              <span class="co">-- 专利审查快照 (ScanBundle JSON)</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  latest_trademark_review_json TEXT,              <span class="co">-- 商标审查快照 (BrandReviewBundle JSON)</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  guardian_summary_json        TEXT,              <span class="co">-- Guardian 总评快照 JSON</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  created_at                   TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  updated_at                   TEXT <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<h3 id="ai-缓存数据库-schema">5.5 AI 缓存数据库 Schema</h3>
+<div class="sourceCode" id="cb11"><pre class="sourceCode sql"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- AI 结果缓存</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> ai_cache (</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">key</span>        TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,   <span class="co">-- SHA-256 前 24 hex 字符</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">type</span>       TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,      <span class="co">-- 缓存类型标识</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">value</span>      TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,      <span class="co">-- JSON 序列化结果</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  created_at TEXT <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co">-- TTS 音频缓存</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> tts_cache (</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">key</span>        TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,   <span class="co">-- SHA-256 前 24 hex 字符</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  audio      <span class="dt">BLOB</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,      <span class="co">-- MP3 二进制数据</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>  created_at TEXT <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="co">-- 叙事分享链接</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> narrative_shares (</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">id</span>           TEXT <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,  <span class="co">-- SHA-256 前 10 hex 字符</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  keyword      TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,     <span class="co">-- 检索关键词</span></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>  tone         TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,     <span class="co">-- 语体 (modern/classical)</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>  narrative    TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,     <span class="co">-- 完整叙事文本</span></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>  generated_at TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>,     <span class="co">-- 原始生成时间</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>  created_at   TEXT <span class="kw">NOT</span> <span class="kw">NULL</span>      <span class="co">-- 分享创建时间</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div>
+<hr />
+<h2 id="api-接口文档">6. API 接口文档</h2>
+<h3 id="通用约定">6.1 通用约定</h3>
+<ul>
+<li><strong>基地址</strong>: <code>http://localhost:8787</code> (开发) /
+nginx 反代 (生产)</li>
+<li><strong>请求格式</strong>: JSON
+(<code>Content-Type: application/json</code>)</li>
+<li><strong>请求体限制</strong>: 50 MB (支持 base64 图像上传)</li>
+<li><strong>错误响应格式</strong>:
+<code>{ code?: string, message?: string }</code></li>
+<li><strong>所有 POST 端点使用 Zod 进行请求体校验</strong></li>
+</ul>
+<h3 id="健康检查">6.2 健康检查</h3>
+<pre><code>GET /api/health
+Response: { ok: true, service: &quot;ipshield-backend&quot; }</code></pre>
+<h3 id="专利相关端点">6.3 专利相关端点</h3>
+<h4 id="ipc-分类">IPC 分类</h4>
+<pre><code>POST /api/classify
+Body: { keyword: string }  // 最少 2 字符
+Response: {
+  keyword: string,
+  ipcCandidates: Array&lt;{
+    code: string,       // IPC 子类代码
+    title: string,      // 分类名称
+    source: string,     // 来源说明
+    confidence: number  // 置信度 0-1
+  }&gt;
+}</code></pre>
+<h4 id="专利搜索">专利搜索</h4>
+<pre><code>POST /api/search
+Body: {
+  keyword: string,           // 最少 2 字符
+  ipcCandidates: string[]    // IPC 代码列表
+}
+Response: {
+  patents: PatentHit[],
+  total: number,
+  sources: string[]
+}</code></pre>
+<h4 id="风险报告">风险报告</h4>
+<pre><code>POST /api/report
+Body: {
+  keyword: string,
+  patents: PatentHit[]
+}
+Response: ReportResponse</code></pre>
+<h4 id="叙事誊录-同步">叙事誊录 (同步)</h4>
+<pre><code>POST /api/patents/narrative
+Body: {
+  keyword: string,
+  report: ReportResponse,
+  patents: PatentHit[],
+  tone: &quot;modern&quot; | &quot;classical&quot;
+}
+Response: {
+  tone: string,
+  narrative: string,
+  generatedAt: string
+}</code></pre>
+<h4 id="叙事誊录-流式-sse">叙事誊录 (流式 SSE)</h4>
+<pre><code>POST /api/patents/narrative/stream
+Body: (同上)
+Response: text/event-stream
+
+事件类型:
+  event: cached   data: { narrative, generatedAt, tone }
+  event: delta    data: { text }
+  event: done     data: { tone, generatedAt }
+  event: error    data: { code, message }</code></pre>
+<h3 id="美国商标端点">6.4 美国商标端点</h3>
+<h4 id="商标搜索">商标搜索</h4>
+<pre><code>POST /api/trademark/search
+Body: { query: string }  // 最少 2 字符
+Response: {
+  query: string,
+  hits: TrademarkHit[],
+  dataFreshness: string,
+  syncMetadata: TrademarkSyncMetadata
+}</code></pre>
+<h4 id="商标报告">商标报告</h4>
+<pre><code>POST /api/trademark/report
+Body: { query: string, hits: TrademarkHit[] }
+Response: TrademarkReport</code></pre>
+<h4 id="替代名称建议">替代名称建议</h4>
+<pre><code>POST /api/trademark/suggestions
+Body: { query: string, hits: TrademarkHit[] }
+Response: {
+  suggestions: Array&lt;{
+    candidate: string,
+    strategy: string,
+    rationale: string
+  }&gt;
+}</code></pre>
+<h4 id="品牌综合审查">品牌综合审查</h4>
+<pre><code>POST /api/trademark/brand-review
+Body: {
+  query: string,
+  productContext?: string,
+  image: {
+    mimeType: string,
+    fileName: string,
+    base64Data: string
+  }
+}
+Response: {
+  query, productContext, imageAnalysis, combinedRisk,
+  report, suggestions, recommendedBrand, agentVisualDirection,
+  hits, dataFreshness, syncMetadata
+}</code></pre>
+<h3 id="中国商标端点">6.5 中国商标端点</h3>
+<h4 id="中国商标搜索">中国商标搜索</h4>
+<pre><code>POST /api/trademark/cn/search
+Body: {
+  query: string,
+  classHints?: string[]
+}
+Response: {
+  query: string,
+  jurisdiction: &quot;CN&quot;,
+  dataMode: string,
+  dataFreshness?: string,
+  hits: CnTrademarkHit[]
+}</code></pre>
+<h4 id="中国商标报告">中国商标报告</h4>
+<pre><code>POST /api/trademark/cn/report
+Body: { query: string, hits: CnTrademarkHit[] }
+Response: CnTrademarkReport</code></pre>
+<h3 id="项目管理端点">6.6 项目管理端点</h3>
+<pre><code>POST   /api/projects                          创建项目
+GET    /api/projects                          项目列表
+GET    /api/projects/:id                      项目详情
+PATCH  /api/projects/:id                      更新项目
+POST   /api/projects/:id/patent-review        执行专利审查
+POST   /api/projects/:id/trademark-review     执行商标审查
+POST   /api/projects/:id/guardian-summary     生成 Guardian 总评</code></pre>
+<h3 id="品牌监控端点">6.7 品牌监控端点</h3>
+<pre><code>GET    /api/watch-items                       监控项列表
+POST   /api/watch-items                       创建监控项
+GET    /api/watch-items/:id                   监控项详情
+PATCH  /api/watch-items/:id                   更新监控项
+DELETE /api/watch-items/:id                   删除监控项
+GET    /api/trademark-alerts?reviewStatus=    预警列表 (按状态筛选)
+GET    /api/trademark-alerts/:id              预警详情
+PATCH  /api/trademark-alerts/:id/status       更新审查状态
+POST   /api/trademark-alert-jobs/run-all      全量扫描
+POST   /api/trademark-alert-jobs/run-watch-item/:id  单项扫描</code></pre>
+<h3 id="tts-与分享端点">6.8 TTS 与分享端点</h3>
+<pre><code>POST /api/tts
+Body: { text: string }  // 最多 800 字符
+Response: audio/mpeg (二进制)
+
+POST /api/narratives/share
+Body: { keyword, tone, narrative, generatedAt }
+Response: { id: string }
+
+GET  /api/narratives/share/:id
+Response: NarrativeShareData | 404</code></pre>
+<hr />
+<h2 id="前端技术体系">7. 前端技术体系</h2>
+<h3 id="技术选型">7.1 技术选型</h3>
+<table>
+<thead>
+<tr class="header">
+<th>技术</th>
+<th>选型理由</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>React 19</td>
+<td>最新版 React，利用 Concurrent 特性</td>
+</tr>
+<tr class="even">
+<td>TypeScript</td>
+<td>全量类型覆盖，类型定义集中于 <code>types.ts</code></td>
+</tr>
+<tr class="odd">
+<td>Vite</td>
+<td>开发热更新 + 生产优化构建</td>
+</tr>
+<tr class="even">
+<td>react-router-dom v6</td>
+<td>声明式路由，支持嵌套布局</td>
+</tr>
+<tr class="odd">
+<td>纯 CSS 自定义属性</td>
+<td>无任何 CSS 框架或预处理器，完全手写</td>
+</tr>
+</tbody>
+</table>
+<p><strong>零依赖原则</strong>: 前端仅依赖 React + React DOM + React
+Router，没有 UI 库、状态管理库、CSS 框架。所有 UI
+组件、动画、交互均为原生实现。</p>
+<h3 id="目录结构">7.2 目录结构</h3>
+<pre><code>frontend/src/
+├── App.tsx                   路由定义
+├── App.css                   CSS 导入入口
+├── main.tsx                  React DOM 挂载点
+├── types.ts                  全局 TypeScript 类型
+├── components/
+│   ├── AppShell.tsx          布局壳 (页眉/页脚/导航)
+│   └── BilingualNarrative.tsx  双语鉴定书组件 (最复杂)
+├── pages/
+│   ├── HomePage.tsx          首页
+│   ├── ScanPage.tsx          专利检索
+│   ├── ResultPage.tsx        专利结果
+│   ├── TrademarkScanPage.tsx 美国商标审查
+│   ├── TrademarkResultPage.tsx 美国商标结果
+│   ├── CnTrademarkScanPage.tsx 中国商标检索
+│   ├── CnTrademarkResultPage.tsx 中国商标结果
+│   ├── ProjectsPage.tsx      项目列表
+│   ├── ProjectDetailPage.tsx 项目详情
+│   ├── WatchItemsPage.tsx    品牌监控
+│   ├── TrademarkAlertsPage.tsx 商标预警
+│   ├── PlatformPage.tsx      平台介绍
+│   └── SharedNarrativePage.tsx 分享页 (独立)
+├── lib/
+│   ├── api.ts                API 通信层
+│   ├── copy.ts               双语文案系统
+│   ├── storage.ts            浏览器存储抽象
+│   └── useTheme.ts           主题管理 Context
+└── styles/
+    └── gallery/
+        ├── index.css         CSS 变量 + 全局基础
+        ├── shell.css         页眉/页脚/导航
+        ├── foundations.css   面板/卡片/排版
+        ├── layouts.css       页面网格
+        ├── controls.css      按钮/标签/徽章
+        ├── content.css       专利卡片/预警卡片等
+        ├── responsive.css    响应式断点
+        ├── craft.css         装饰性 CSS (角饰/印章/卷轴)
+        ├── narrative.css     鉴定书 + 卷轴动画
+        └── ceremony.css      英雄视频区</code></pre>
+<h3 id="双语文案系统-copy-system">7.3 双语文案系统 (Copy System)</h3>
+<p>整个 UI 的文字内容通过 <code>useCopy</code> hook
+实现双语切换，与主题绑定：</p>
+<ul>
+<li><strong>暗色主题 (漆器)</strong> → 古典用语 (classical)</li>
+<li><strong>亮色主题 (云锦)</strong> → 现代用语 (modern)</li>
+</ul>
+<p>每个使用文案的组件定义一个 <code>copy</code> 对象：</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode typescript"><code class="sourceCode typescript"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> copy <span class="op">=</span> <span class="fu">useCopy</span>({</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  modern<span class="op">:</span> {</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    title<span class="op">:</span> <span class="st">&#39;专利鉴定&#39;</span><span class="op">,</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    submit<span class="op">:</span> <span class="st">&#39;开始检索&#39;</span><span class="op">,</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ...</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>  classical<span class="op">:</span> {</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    title<span class="op">:</span> <span class="st">&#39;專利鑑定&#39;</span><span class="op">,</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>    submit<span class="op">:</span> <span class="st">&#39;啟稟查驗&#39;</span><span class="op">,</span></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">// ...</span></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>} <span class="im">as</span> <span class="kw">const</span>)</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a><span class="co">// 使用: copy.title — 根据当前主题自动返回对应语体</span></span></code></pre></div>
+<h3 id="状态管理">7.4 状态管理</h3>
+<p>不使用任何全局状态库。数据流模式：</p>
+<table>
+<thead>
+<tr class="header">
+<th>场景</th>
+<th>方案</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主题状态</td>
+<td>React Context (ThemeProvider)</td>
+</tr>
+<tr class="even">
+<td>页面间数据传递</td>
+<td>React Router state + sessionStorage 降级</td>
+</tr>
+<tr class="odd">
+<td>历史记录</td>
+<td>localStorage (最近 8 条)</td>
+</tr>
+<tr class="even">
+<td>组件内状态</td>
+<td>useState / useRef</td>
+</tr>
+<tr class="odd">
+<td>副作用</td>
+<td>useEffect</td>
+</tr>
+</tbody>
+</table>
+<h3 id="api-通信层">7.5 API 通信层</h3>
+<p>所有 HTTP 请求封装在 <code>lib/api.ts</code>
+中，四个内部辅助函数：</p>
+<table>
+<thead>
+<tr class="header">
+<th>函数</th>
+<th>HTTP 方法</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>requestJson&lt;T&gt;</code></td>
+<td>POST</td>
+<td>提交数据</td>
+</tr>
+<tr class="even">
+<td><code>requestGetJson&lt;T&gt;</code></td>
+<td>GET</td>
+<td>获取数据</td>
+</tr>
+<tr class="odd">
+<td><code>requestPatchJson&lt;T&gt;</code></td>
+<td>PATCH</td>
+<td>更新数据</td>
+</tr>
+<tr class="even">
+<td><code>requestDelete</code></td>
+<td>DELETE</td>
+<td>删除数据</td>
+</tr>
+</tbody>
+</table>
+<p>所有函数统一处理错误：非 2xx 响应解析 <code>{ message }</code> 后抛出
+Error。</p>
+<p><strong>SSE 流式通信</strong>: <code>streamPatentNarrative()</code>
+手动解析 SSE 帧（ReadableStream + TextDecoder），不依赖 EventSource
+API（因 POST 请求不被原生 EventSource 支持）。</p>
+<hr />
+<h2 id="设计语言与主题系统">8. 设计语言与主题系统</h2>
+<h3 id="设计理念">8.1 设计理念</h3>
+<p>IPShield 的视觉设计以 <strong>南京传统工艺</strong>
+为核心隐喻，将知识产权审查流程包装为”金陵专利局”的文书审批仪式。两个主题分别对应两种南京代表性工艺：</p>
+<h3 id="暗色主题-金陵漆器-jinling-lacquerware">8.2 暗色主题: 金陵漆器
+(Jinling Lacquerware)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>元素</th>
+<th>实现</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>背景色</td>
+<td><code>#0d1119</code> 深漆黑，叠加 80px 菱格纹 SVG 图案</td>
+</tr>
+<tr class="even">
+<td>主色调</td>
+<td><code>#c8a96e</code> 鎏金色 (antique gold)</td>
+</tr>
+<tr class="odd">
+<td>卡片</td>
+<td><code>#1b2336</code> 漆面浮雕感</td>
+</tr>
+<tr class="even">
+<td>文字</td>
+<td><code>#f0e8d4</code> 羊皮纸白</td>
+</tr>
+<tr class="odd">
+<td>角饰</td>
+<td><code>corner-dark-lacquer-inlay.png</code> (AI
+生成暗色螺钿角饰)</td>
+</tr>
+<tr class="even">
+<td>印章</td>
+<td><code>seal-cinnabar-square.png</code> 朱砂方印</td>
+</tr>
+<tr class="odd">
+<td>分隔</td>
+<td><code>divider-cloud-vine-gold.png</code> 云纹金带</td>
+</tr>
+<tr class="even">
+<td>纹理</td>
+<td><code>texture-luodian-dark.png</code> 螺钿暗花纹理</td>
+</tr>
+<tr class="odd">
+<td>文案</td>
+<td>繁体字 + 古典措辞</td>
+</tr>
+</tbody>
+</table>
+<h3 id="亮色主题-云锦-yunjin-cloud-brocade">8.3 亮色主题: 云锦 (Yunjin
+Cloud Brocade)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>元素</th>
+<th>实现</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>背景色</td>
+<td><code>#faf5ec</code> 暖丝绢白，叠加朱红菱格 SVG 图案</td>
+</tr>
+<tr class="even">
+<td>主色调</td>
+<td><code>#a07820</code> 深金色 / <code>#8b1a2f</code> 朱红 (按钮)</td>
+</tr>
+<tr class="odd">
+<td>页眉/页脚</td>
+<td><code>#4e0e1a</code> 深朱漆柱色</td>
+</tr>
+<tr class="even">
+<td>文字</td>
+<td><code>#1e1714</code> 深墨色</td>
+</tr>
+<tr class="odd">
+<td>角饰</td>
+<td><code>corner-light-flower-window.png</code> (AI 生成花窗角饰)</td>
+</tr>
+<tr class="even">
+<td>纹理</td>
+<td><code>texture-yunjin-light.png</code> 云锦织纹</td>
+</tr>
+<tr class="odd">
+<td>文案</td>
+<td>简体字 + 现代白话</td>
+</tr>
+</tbody>
+</table>
+<h3 id="排版系统">8.4 排版系统</h3>
+<table>
+<thead>
+<tr class="header">
+<th>字体</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Noto Serif SC</code></td>
+<td>中文衬线体，标题与正文</td>
+</tr>
+<tr class="even">
+<td><code>Josefin Sans</code></td>
+<td>英文辅助字体</td>
+</tr>
+<tr class="odd">
+<td>仿宋 (<code>fangsong</code>)</td>
+<td>古典模式正文</td>
+</tr>
+</tbody>
+</table>
+<p>字号阶梯: <code>--type-hero</code> (2.6rem) →
+<code>--type-section</code> (1.35rem) → <code>--type-body</code>
+(0.98rem) → <code>--type-small</code> (0.82rem)</p>
+<h3 id="装饰性-css-系统">8.5 装饰性 CSS 系统</h3>
+<p><code>craft.css</code> 定义了完整的装饰层：</p>
+<ul>
+<li><strong>角饰 (Corner Ornaments)</strong>: 通过 <code>::after</code>
+伪元素在主要面板右上角绘制，暗色模式使用
+<code>mix-blend-mode: screen</code>，亮色使用 <code>multiply</code></li>
+<li><strong>云纹分隔带</strong>: 金色云纹横幅图片，用于章节分隔</li>
+<li><strong>印章动画</strong>: 旋转 + 缩放的盖印效果
+(<code>craftSealStamp</code> keyframe)</li>
+<li><strong>铜钉装饰</strong>: 面板四角的青铜圆钉
+(<code>craft-rivets</code>)</li>
+<li><strong>卷轴展开</strong>: <code>scaleY(0)</code> →
+<code>scaleY(1)</code> 的卷轴展开动画</li>
+<li><strong>瓦当纹</strong>: 页脚底部的瓦当纹样装饰带
+(替代传统城墙纹)</li>
+</ul>
+<h3 id="动画系统">8.6 动画系统</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>动画</th>
+<th>用途</th>
+<th>参数</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>fadeUp</code></td>
+<td>页面元素入场</td>
+<td>0.4s ease-out, translateY(10px→0)</td>
+</tr>
+<tr class="even">
+<td><code>fadeIn</code></td>
+<td>通用淡入</td>
+<td>0.4s ease-out</td>
+</tr>
+<tr class="odd">
+<td><code>goldPulse</code></td>
+<td>按钮/徽章脉动</td>
+<td>2s infinite, opacity 0.7→1</td>
+</tr>
+<tr class="even">
+<td><code>shimmer</code></td>
+<td>品牌名闪光</td>
+<td>2s infinite, background-position 移动</td>
+</tr>
+<tr class="odd">
+<td><code>scroll-unfurl</code></td>
+<td>圣旨展开</td>
+<td>1.2s ease-out, max-height 0→92vh</td>
+</tr>
+<tr class="even">
+<td><code>scroll-seal</code></td>
+<td>印章盖印</td>
+<td>0.35s ease-out, scale(2.5,2.5)→(1,1) + rotate(-12deg→0)</td>
+</tr>
+<tr class="odd">
+<td><code>hero-film-enter</code></td>
+<td>英雄视频入场</td>
+<td>1.2s, clip-path inset + opacity</td>
+</tr>
+<tr class="even">
+<td><code>narrativeDotBounce</code></td>
+<td>加载圆点弹跳</td>
+<td>1s infinite, translateY 振荡</td>
+</tr>
+</tbody>
+</table>
+<h3 id="响应式设计">8.7 响应式设计</h3>
+<p>三个主要断点: - <strong>1024px</strong>: 双栏布局折叠为单栏 -
+<strong>768px</strong>: 网格列数减少 - <strong>640px</strong>:
+移动端最小适配，卡片全宽</p>
+<hr />
+<h2 id="部署与运维">9. 部署与运维</h2>
+<h3 id="部署架构">9.1 部署架构</h3>
+<pre><code>服务器: 74.48.114.52
+操作系统: Linux
+
+├── nginx (:8088)
+│   ├── / → 静态文件 (/var/www/patent-scout/frontend/dist/)
+│   ├── /api/* → proxy_pass http://127.0.0.1:8787
+│   └── /api/*/stream → proxy_pass + SSE 专用配置
+│
+└── PM2 (patent-scout-api)
+    └── node dist/server.js (:8787) [cluster mode]</code></pre>
+<h3 id="nginx-配置要点">9.2 nginx 配置要点</h3>
+<h4 id="sse-流式端点">SSE 流式端点</h4>
+<pre class="nginx"><code>location ~ ^/api/.*/stream {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_buffering off;
+    proxy_cache off;
+    chunked_transfer_encoding on;
+    proxy_read_timeout 300s;
+    proxy_set_header Connection &#39;&#39;;
+    proxy_http_version 1.1;
+}</code></pre>
+<p>关键: <code>proxy_buffering off</code> 禁用缓冲，确保 SSE
+事件实时到达浏览器。</p>
+<h4 id="前端-spa-路由">前端 SPA 路由</h4>
+<p>所有非 <code>/api</code> 和非静态文件的请求需要
+<code>try_files</code> 回退到 <code>index.html</code>，以支持 React
+Router 客户端路由（包括 <code>/s/:shareId</code> 分享页面）。</p>
+<h3 id="构建流程">9.3 构建流程</h3>
+<h4 id="前端">前端</h4>
+<div class="sourceCode" id="cb31"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> frontend</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build    <span class="co"># tsc + vite build → dist/</span></span></code></pre></div>
+<p>产出: <code>dist/index.html</code>,
+<code>dist/assets/index-{hash}.js</code>,
+<code>dist/assets/index-{hash}.css</code></p>
+<h4 id="后端">后端</h4>
+<div class="sourceCode" id="cb32"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node_modules/.bin/tsc</span>    <span class="co"># TypeScript → dist/</span></span></code></pre></div>
+<p>产出: <code>dist/server.js</code>, <code>dist/app.js</code>,
+<code>dist/services/*.js</code> 等</p>
+<h3 id="pm2-管理">9.4 PM2 管理</h3>
+<div class="sourceCode" id="cb33"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pm2</span> restart patent-scout-api    <span class="co"># 重启</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ex">pm2</span> ls                          <span class="co"># 查看状态</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pm2</span> logs patent-scout-api       <span class="co"># 查看日志</span></span></code></pre></div>
+<h3 id="数据同步">9.5 数据同步</h3>
+<p>USPTO 商标数据同步:</p>
+<div class="sourceCode" id="cb34"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> backend</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run sync:trademarks    <span class="co"># 执行一次性同步</span></span></code></pre></div>
+<p>此脚本自动发现最新 USPTO TDXF 下载地址，下载 ZIP/GZ 压缩包，解析
+XML，upsert 到 SQLite。</p>
+<hr />
+<h2 id="环境变量与配置">10. 环境变量与配置</h2>
+<h3 id="后端环境变量">10.1 后端环境变量</h3>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 30%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>变量</th>
+<th>必需</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>PORT</code></td>
+<td>否</td>
+<td><code>8787</code></td>
+<td>HTTP 监听端口</td>
+</tr>
+<tr class="even">
+<td><code>PATENTSVIEW_API_KEY</code></td>
+<td>否</td>
+<td>—</td>
+<td>PatentsView API 密钥；未设置时使用演示数据</td>
+</tr>
+<tr class="odd">
+<td><code>PATENTSVIEW_BASE_URL</code></td>
+<td>否</td>
+<td><code>https://search.patentsview.org/api/v1/publication/</code></td>
+<td>PatentsView 端点</td>
+</tr>
+<tr class="even">
+<td><code>DEEPSEEK_API_KEY</code></td>
+<td>否</td>
+<td>—</td>
+<td>控制 StepFun AI 服务启用；未设置时降级为规则引擎</td>
+</tr>
+<tr class="odd">
+<td><code>USPTO_TRADEMARK_DATA_URL</code></td>
+<td>否</td>
+<td>—</td>
+<td>直接指定 USPTO XML 下载地址，跳过自动发现</td>
+</tr>
+<tr class="even">
+<td><code>TRADEMARK_DB_PATH</code></td>
+<td>否</td>
+<td><code>.data/trademarks.sqlite</code></td>
+<td>商标数据库路径</td>
+</tr>
+<tr class="odd">
+<td><code>TRADEMARK_SYNC_ENABLED</code></td>
+<td>否</td>
+<td><code>true</code></td>
+<td>设为 <code>false</code> 跳过商标同步</td>
+</tr>
+<tr class="even">
+<td><code>TRADEMARK_ALERT_DB_PATH</code></td>
+<td>否</td>
+<td><code>.data/trademark-alerts.sqlite</code></td>
+<td>预警数据库路径</td>
+</tr>
+<tr class="odd">
+<td><code>PROJECT_DB_PATH</code></td>
+<td>否</td>
+<td><code>.data/projects.sqlite</code></td>
+<td>项目数据库路径</td>
+</tr>
+<tr class="even">
+<td><code>AI_CACHE_DB_PATH</code></td>
+<td>否</td>
+<td><code>.data/ai-cache.sqlite</code></td>
+<td>AI 缓存数据库路径</td>
+</tr>
+<tr class="odd">
+<td><code>CN_TRADEMARK_DATA_MODE</code></td>
+<td>否</td>
+<td><code>manual-import</code></td>
+<td>中国商标数据模式</td>
+</tr>
+</tbody>
+</table>
+<h3 id="前端环境变量">10.2 前端环境变量</h3>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>变量</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>VITE_API_BASE_URL</code></td>
+<td><code>&#39;&#39;</code> (空, 同源)</td>
+<td>API 基地址；开发时可设为 <code>http://localhost:8787</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>注意</strong>: <code>.env.local</code>
+用于本地开发，<code>.env.production</code>
+用于生产构建。生产环境应设为空字符串以使用相对路径。</p>
+<hr />
+<h2 id="用户操作流程">11. 用户操作流程</h2>
+<h3 id="快速专利鉴定-无需创建项目">11.1 快速专利鉴定 (无需创建项目)</h3>
+<pre><code>首页 → 点击&quot;开始专利鉴定&quot; → 输入技术关键词 → 提交
+→ 等待三步流程完成 (分类 → 检索 → 报告)
+→ 查看结果页: 风险等级、IPC 分类、关键发现、规避建议、专利列表
+→ 可选: 生成双语鉴定书 (流式) → 切换语体/竖排/对照
+→ 可选: TTS 朗读 → 卡拉OK 高亮跟读
+→ 可选: 传阅分享 → 生成永久链接
+→ 可选: 展卷 → 全屏圣旨动画展示</code></pre>
+<h3 id="品牌商标审查-无需创建项目">11.2 品牌商标审查 (无需创建项目)</h3>
+<pre><code>首页 → 点击&quot;品牌检索&quot; → 上传商标图片 + 输入品牌名 + 产品描述 → 提交
+→ 等待四步流程完成 (图像分析 → 文本排序 → 联合检索 → 建议生成)
+→ 查看结果页: 图像分析、风险评估、替代名称建议、推荐品牌、视觉方向、命中列表</code></pre>
+<h3 id="项目全生命周期管理">11.3 项目全生命周期管理</h3>
+<pre><code>项目列表 → 创建项目 (名称 + 产品描述 + 目标市场)
+→ 项目详情页 → 点击&quot;进入专利检索&quot; → 完成专利审查 → 自动返回项目
+→ 项目详情页 → 点击&quot;进入商标检索&quot; → 完成商标审查 → 自动返回项目
+→ 项目详情页 → 点击&quot;刷新总评&quot; → AI 生成 Guardian 综合评估
+→ 项目进入&quot;决策就绪&quot;阶段，显示综合风险等级与推荐决策</code></pre>
+<h3 id="品牌持续监控">11.4 品牌持续监控</h3>
+<pre><code>品牌监控库 → 创建监控项 (主品牌名 + 别名 + 分类)
+→ 系统每 24 小时自动扫描 USPTO 新申请
+→ 商标预警页 → 查看新预警 → 确认/忽略
+→ 可手动触发单项或全量扫描</code></pre>
+<h3 id="分享与展示">11.5 分享与展示</h3>
+<pre><code>专利结果页 → 生成鉴定书 → 点击&quot;传阅&quot;
+→ 系统生成 /s/{10位ID} 短链接 → 自动复制到剪贴板
+→ 接收者打开链接 → 看到独立的圣旨卷轴展示页面</code></pre>
+<hr />
+<h2 id="附录-a-公共静态资源">附录 A: 公共静态资源</h2>
+<h3 id="装饰性图片资源-ai-生成">装饰性图片资源 (AI 生成)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>corner-dark-lacquer-inlay.png</code></td>
+<td>暗色主题角饰 (螺钿镶嵌)</td>
+</tr>
+<tr class="even">
+<td><code>corner-light-flower-window.png</code></td>
+<td>亮色主题角饰 (花窗)</td>
+</tr>
+<tr class="odd">
+<td><code>divider-cloud-vine-gold.png</code></td>
+<td>金色云纹分隔带</td>
+</tr>
+<tr class="even">
+<td><code>seal-cinnabar-square.png</code></td>
+<td>朱砂方印</td>
+</tr>
+<tr class="odd">
+<td><code>seal-gold-alt.png</code></td>
+<td>金色印章 (备选)</td>
+</tr>
+<tr class="even">
+<td><code>seal-gold-object.png</code></td>
+<td>金色印章 (器物纹)</td>
+</tr>
+<tr class="odd">
+<td><code>texture-luodian-dark.png</code></td>
+<td>暗色螺钿纹理</td>
+</tr>
+<tr class="even">
+<td><code>texture-yunjin-light.png</code></td>
+<td>云锦织纹纹理</td>
+</tr>
+<tr class="odd">
+<td><code>tile-end-wadang.png</code></td>
+<td>瓦当纹样</td>
+</tr>
+</tbody>
+</table>
+<h3 id="视频资源">视频资源</h3>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>jinling-hero.mp4</code></td>
+<td>首页英雄区背景视频 (Seedance AI 生成, 21:9)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="图标">图标</h3>
+<table>
+<thead>
+<tr class="header">
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>favicon.svg</code></td>
+<td>站点图标</td>
+</tr>
+<tr class="even">
+<td><code>icons.svg</code></td>
+<td>内联 SVG 图标集</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="附录-b-typescript-类型速查">附录 B: TypeScript 类型速查</h2>
+<h3 id="核心数据类型">核心数据类型</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>RiskLevel</code></td>
+<td><code>&#39;low&#39; \| &#39;medium&#39; \| &#39;high&#39;</code></td>
+</tr>
+<tr class="even">
+<td><code>NarrativeTone</code></td>
+<td><code>&#39;modern&#39; \| &#39;classical&#39;</code></td>
+</tr>
+<tr class="odd">
+<td><code>ProjectStage</code></td>
+<td><code>&#39;patent-review&#39; \| &#39;trademark-review&#39; \| &#39;guardian-summary&#39; \| &#39;ready-for-decision&#39;</code></td>
+</tr>
+<tr class="even">
+<td><code>IpcCandidate</code></td>
+<td>IPC 分类候选 (code, title, source, confidence)</td>
+</tr>
+<tr class="odd">
+<td><code>PatentHit</code></td>
+<td>专利检索结果记录</td>
+</tr>
+<tr class="even">
+<td><code>ReportResponse</code></td>
+<td>专利风险报告</td>
+</tr>
+<tr class="odd">
+<td><code>TrademarkHit</code></td>
+<td>美国商标检索结果记录</td>
+</tr>
+<tr class="even">
+<td><code>TrademarkReport</code></td>
+<td>商标风险报告</td>
+</tr>
+<tr class="odd">
+<td><code>TrademarkSuggestion</code></td>
+<td>替代品牌名建议 (candidate, strategy, rationale)</td>
+</tr>
+<tr class="even">
+<td><code>TrademarkImageAnalysis</code></td>
+<td>图像视觉分析结果</td>
+</tr>
+<tr class="odd">
+<td><code>TrademarkCombinedRisk</code></td>
+<td>图文联合风险评级</td>
+</tr>
+<tr class="even">
+<td><code>RecommendedBrand</code></td>
+<td>AI 推荐品牌 (name, rationale, riskWhyBetter)</td>
+</tr>
+<tr class="odd">
+<td><code>AgentVisualDirection</code></td>
+<td>品牌视觉方向 (title, keywords, description, prompt)</td>
+</tr>
+<tr class="even">
+<td><code>CnTrademarkHit</code></td>
+<td>中国商标检索结果记录</td>
+</tr>
+<tr class="odd">
+<td><code>CnTrademarkReport</code></td>
+<td>中国商标风险报告</td>
+</tr>
+<tr class="even">
+<td><code>ScanBundle</code></td>
+<td>完整专利检索包</td>
+</tr>
+<tr class="odd">
+<td><code>TrademarkBundle</code></td>
+<td>完整美国商标检索包 (基础)</td>
+</tr>
+<tr class="even">
+<td><code>TrademarkBrandReviewBundle</code></td>
+<td>完整品牌审查包 (含图像分析等)</td>
+</tr>
+<tr class="odd">
+<td><code>CnTrademarkBundle</code></td>
+<td>完整中国商标检索包</td>
+</tr>
+<tr class="even">
+<td><code>ProjectRecord</code></td>
+<td>项目完整记录 (含各阶段快照)</td>
+</tr>
+<tr class="odd">
+<td><code>BrandWatchItem</code></td>
+<td>品牌监控项</td>
+</tr>
+<tr class="even">
+<td><code>TrademarkAlert</code></td>
+<td>商标预警记录</td>
+</tr>
+<tr class="odd">
+<td><code>ProjectGuardianSummary</code></td>
+<td>Guardian 综合评估</td>
+</tr>
+<tr class="even">
+<td><code>NarrativeShareData</code></td>
+<td>分享链接数据</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>金陵专利局 · JINLING PATENT BUREAU</em> <em>锦城智护 IPShield
+v1.0 产品文档</em> <em>2026-04-17</em></p>
+</body>
+</html>
